@@ -11,6 +11,7 @@ import { pickThumbnail } from "@/lib/browser/thumbnails";
 import { buildZip } from "@/lib/browser/zip";
 import MetadataCard from "@/components/MetadataCard";
 import RightsConsent from "@/components/RightsConsent";
+import RecTimecode from "@/components/RecTimecode";
 import ComplianceChecklist from "@/components/ComplianceChecklist";
 import MusicPicker from "@/components/MusicPicker";
 import ClipEditor from "@/components/ClipEditor";
@@ -883,9 +884,60 @@ export default function ClipperTool() {
     setTimeout(() => setCopiedId((v) => (v === clip.id ? null : v)), 2000);
   }, []);
 
+  // Stepper preview (Phase 24): the workflow is visible BEFORE any
+  // file loads — the old layout hid sections 1-3 until a file arrived.
+  const stage = !file
+    ? 0
+    : !transcript
+      ? 1
+      : clips.length === 0
+        ? 2
+        : Object.keys(rendered).length === 0
+          ? 3
+          : 4;
+  const steps = [
+    "Upload a video you own",
+    "Transcribe & find highlights",
+    "Cut & caption the moments",
+    "Render & share the clips",
+  ];
   return (
     <div className="space-y-6">
-      <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200">
+      {/* Cutting-desk header: live REC timecode + today's quota, always
+          visible — the 3-renders/day limit used to appear only on
+          /pricing and deep inside the render section. */}
+      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-border bg-primary px-6 py-3">
+        <RecTimecode />
+        <span className="ml-auto font-mono text-xs font-semibold tracking-widest text-on-primary/80">
+          FREE TIER: {Math.max(0, FREE_CLIPS_PER_DAY - usedToday)} OF{" "}
+          {FREE_CLIPS_PER_DAY} RENDERS LEFT TODAY
+        </span>
+      </div>
+      <ol aria-label="Clip workflow" className="grid gap-2 sm:grid-cols-4">
+        {steps.map((label, i) => {
+          const done = stage > i;
+          const current = stage === i;
+          return (
+            <li
+              key={label}
+              aria-current={current ? "step" : undefined}
+              className={`rounded-lg border p-3 text-sm ${
+                done
+                  ? "border-border bg-muted text-muted-foreground"
+                  : current
+                    ? "border-primary bg-card font-semibold text-foreground"
+                    : "border-border bg-card text-muted-foreground"
+              }`}
+            >
+              <span className="font-mono text-xs font-bold">
+                {done ? "✓ " : ""}STEP {i + 1}
+              </span>
+              <span className="mt-1 block">{label}</span>
+            </li>
+          );
+        })}
+      </ol>
+      <div className="rounded-xl border border-status-warning-border bg-status-warning-bg p-4 text-sm text-status-warning-text">
         <strong>Clip your own videos only</strong> — you must own the rights
         to the video you clip, or use a link to a video with a verified
         free licence. This tool never downloads videos from YouTube,
@@ -895,7 +947,7 @@ export default function ClipperTool() {
 
       <RightsConsent checked={rightsOk} onChange={toggleRights} />
       {rightsOk && declarationState === "server" && (
-        <p className="text-sm text-emerald-800 dark:text-emerald-300">
+        <p className="text-sm text-status-success-text dark:text-status-success-text">
           Declaration stored server-side as an immutable record for
           this project.
         </p>
@@ -908,7 +960,7 @@ export default function ClipperTool() {
         </p>
       )}
       {!rightsOk && (
-        <p className="text-sm text-amber-800 dark:text-amber-200">
+        <p className="text-sm text-status-warning-text">
           Transcription and rendering are blocked until you confirm the
           rights checkbox above.
         </p>
@@ -970,10 +1022,17 @@ export default function ClipperTool() {
         )}
       </div>
 
+      <p className="text-sm text-muted-foreground">
+        Free tier: {Math.max(0, FREE_CLIPS_PER_DAY - usedToday)} of{" "}
+        {FREE_CLIPS_PER_DAY} renders left today — free clips carry a small
+        “AI Video Clipper” watermark. The count lives in this browser, so
+        clearing browser data resets it.
+      </p>
+
       {/* Paste a video link (Phase 11): CC-verified import only —
           Wikimedia Commons or Internet Archive, licence checked
           before anything loads. Any other host is refused. */}
-      <div className="rounded-xl bg-card p-5 shadow-sm">
+      <div className="rounded-xl bg-card p-6 shadow-sm">
         <h2 className="text-lg font-semibold">Paste a video link</h2>
         <div className="mt-3">
           <CcPasteImport
@@ -983,7 +1042,7 @@ export default function ClipperTool() {
           />
         </div>
         {ccImport && (
-          <p className="mt-3 rounded-lg border border-green-300 bg-green-50 p-3 text-sm text-green-900 dark:border-green-800 dark:bg-green-950 dark:text-green-200">
+          <p className="mt-3 rounded-lg border border-status-success-border bg-status-success-bg p-3 text-sm text-status-success-text">
             Loaded from a verified free licence: “{ccImport.title}” by{" "}
             {ccImport.author}, {ccImport.license}. This attribution
             travels with your clips in the ZIP export.
@@ -1004,7 +1063,7 @@ export default function ClipperTool() {
           read as one journey instead of three separate boxes. */}
       <div
         id="your-youtube-video"
-        className="scroll-mt-24 rounded-xl bg-card p-5 shadow-sm"
+        className="scroll-mt-24 rounded-xl bg-card p-6 shadow-sm"
       >
         <h2 className="text-lg font-semibold">Your YouTube video</h2>
         <div className="mt-3">
@@ -1022,7 +1081,7 @@ export default function ClipperTool() {
           />
         </div>
         {ytImport && (
-          <div className="mt-3 rounded-lg border border-green-300 bg-green-50 p-4 text-sm text-green-900 dark:border-green-800 dark:bg-green-950 dark:text-green-200">
+          <div className="mt-3 rounded-lg border border-status-success-border bg-status-success-bg p-4 text-sm text-status-success-text">
             <p className="font-semibold">Ownership verified.</p>
             <p className="mt-1">
               “{ytImport.videoTitle}” is on your connected channel “
@@ -1062,7 +1121,7 @@ export default function ClipperTool() {
           track is picked — the site ships no built-in tracks, so
           without one the choice is hidden, not faked. The panel
           below states exactly what the tool knows before export. */}
-      <div className="rounded-xl bg-card p-5 shadow-sm">
+      <div className="rounded-xl bg-card p-6 shadow-sm">
         <h2 className="text-lg font-semibold">Clean audio</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Choose what happens to the video&apos;s own audio when a
@@ -1150,7 +1209,7 @@ export default function ClipperTool() {
           chunked-upload client. Opt-in only — without it, the video
           never leaves this browser. */}
       {file && (
-        <div className="rounded-xl bg-card p-5 shadow-sm">
+        <div className="rounded-xl bg-card p-6 shadow-sm">
           <h2 className="text-lg font-semibold">Server copy (optional)</h2>
           <p className="mt-1 text-sm text-muted-foreground">
             Save a server copy of this video for future publishing. This
@@ -1181,7 +1240,7 @@ export default function ClipperTool() {
             </p>
           )}
           {stageStatus === "error" && stageError && (
-            <p className="mt-2 text-sm text-red-800 dark:text-red-200">
+            <p className="mt-2 text-sm text-status-error-text">
               Staging failed: {stageError} Nothing was reported as saved.
             </p>
           )}
@@ -1199,12 +1258,12 @@ export default function ClipperTool() {
       )}
 
       {error && (
-        <div className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-800 dark:border-red-800 dark:bg-red-950 dark:text-red-200">
+        <div role="alert" className="rounded-xl border border-status-error-border bg-status-error-bg p-4 text-sm text-status-error-text">
           {error}
         </div>
       )}
       {notice && (
-        <div className="rounded-xl border border-sky-300 bg-sky-50 p-4 text-sm text-sky-900 dark:border-sky-800 dark:bg-sky-950 dark:text-sky-200">
+        <div role="status" className="rounded-xl border border-status-info-border bg-status-info-bg p-4 text-sm text-status-info-text">
           {notice}
         </div>
       )}
@@ -1212,14 +1271,14 @@ export default function ClipperTool() {
       {file && duration > 0 && (
         <section
           id="transcribe"
-          className="scroll-mt-24 space-y-3 rounded-xl bg-card p-5 shadow-sm"
+          className="scroll-mt-24 space-y-3 rounded-xl bg-card p-6 shadow-sm"
         >
           <h2 className="text-lg font-semibold">1. AI transcript &amp; highlights</h2>
           <p className="text-sm text-muted-foreground">
             Transcription sends only the audio track to the server (Groq
-            Whisper). Highlight picking sends only transcript text. If no AI
-            key is configured, both steps say so honestly — step 2 below
-            always works.
+            Whisper). Highlight picking sends only transcript text. Both
+            are connected on the server today — if either ever answers
+            that it is not connected, step 2 below always works.
           </p>
           <div className="flex flex-wrap gap-3">
             <button
@@ -1353,7 +1412,7 @@ export default function ClipperTool() {
       )}
 
       {file && duration > 0 && (
-        <section className="space-y-3 rounded-xl bg-card p-5 shadow-sm">
+        <section className="space-y-3 rounded-xl bg-card p-6 shadow-sm">
           <h2 className="text-lg font-semibold">
             2. Cut a clip by hand (always works, no AI needed)
           </h2>
@@ -1413,7 +1472,7 @@ export default function ClipperTool() {
       )}
 
       {clips.length > 0 && (
-        <section className="space-y-4 rounded-xl bg-card p-5 shadow-sm">
+        <section className="space-y-4 rounded-xl bg-card p-6 shadow-sm">
           <h2 className="text-lg font-semibold">3. Render vertical clips</h2>
           <div className="flex flex-wrap items-center gap-3 text-sm">
             <label className="flex items-center gap-2">
@@ -1602,7 +1661,7 @@ export default function ClipperTool() {
                     </p>
                   )}
                   {musicCheck[clip.id]?.status === "detected" && (
-                    <div className="mt-3 rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-900 dark:border-red-800 dark:bg-red-950 dark:text-red-200">
+                    <div className="mt-3 rounded-lg border border-status-error-border bg-status-error-bg p-3 text-sm text-status-error-text">
                       <strong>Copyrighted music detected in this clip.</strong>{" "}
                       {musicCheck[clip.id].match
                         ? `${musicCheck[clip.id].match!.artist} — ${musicCheck[clip.id].match!.title}. `
@@ -1627,7 +1686,7 @@ export default function ClipperTool() {
                     </div>
                   )}
                   {musicCheck[clip.id]?.status === "clear" && (
-                    <p className="mt-3 text-sm text-emerald-800 dark:text-emerald-300">
+                    <p className="mt-3 text-sm text-status-success-text dark:text-status-success-text">
                       Music check: no known recorded music detected in this
                       clip&apos;s sample.
                     </p>
@@ -1653,7 +1712,7 @@ export default function ClipperTool() {
                         Download clip ({out.mimeType})
                       </a>
                       {!out.voiceoverOk && (
-                        <span className="ml-2 text-amber-700 dark:text-amber-300">
+                        <span className="ml-2 text-status-warning-text">
                           {out.audioTreatment === "muted"
                             ? "Voiceover did not play — this clip has no original audio (muted)."
                             : out.audioTreatment === "replaced"

@@ -223,7 +223,7 @@ export default function CcPasteImport({
       </div>
 
       {phase === "verified" && meta && (
-        <div className="rounded-lg border border-green-300 bg-green-50 p-4 text-sm text-green-900 dark:border-green-800 dark:bg-green-950 dark:text-green-200">
+        <div className="rounded-lg border border-status-success-border bg-status-success-bg p-4 text-sm text-status-success-text">
           <p className="font-semibold">Licence verified — free to reuse.</p>
           <p className="mt-1">
             “{meta.title}” by {meta.author}, licensed under{" "}
@@ -271,7 +271,7 @@ export default function CcPasteImport({
       )}
 
       {phase === "routed" && (
-        <div className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200">
+        <div className="rounded-lg border border-status-warning-border bg-status-warning-bg p-4 text-sm text-status-warning-text">
           <p>
             YouTube links don&apos;t go through this box — use the{" "}
             <a href="#your-youtube-video" className="font-semibold underline">
@@ -291,7 +291,7 @@ export default function CcPasteImport({
       )}
 
       {phase === "error" && message && (
-        <div className="rounded-lg border border-red-300 bg-red-50 p-4 text-sm text-red-800 dark:border-red-800 dark:bg-red-950 dark:text-red-200">
+        <div className="rounded-lg border border-status-error-border bg-status-error-bg p-4 text-sm text-status-error-text">
           <p>{message}</p>
           {meta && (
             <p className="mt-2">

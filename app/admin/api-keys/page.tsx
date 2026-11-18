@@ -83,12 +83,12 @@ export default function AdminApiKeys() {
         write (MCP write tools, flag-gated), admin (implies both).
       </p>
       {message && (
-        <p className="mt-4 rounded border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200">
+        <p className="mt-4 rounded border border-status-warning-border bg-status-warning-bg p-4 text-sm text-status-warning-text">
           {message}
         </p>
       )}
       {secret && (
-        <p className="mt-4 rounded border border-red-300 bg-red-50 p-4 font-mono text-sm break-all dark:border-red-800 dark:bg-red-950">
+        <p className="mt-4 rounded border border-status-error-border bg-status-error-bg p-4 font-mono text-sm break-all">
           Secret (copy now): {secret}
         </p>
       )}
@@ -144,7 +144,7 @@ export default function AdminApiKeys() {
               <button
                 type="button"
                 onClick={() => revoke(key.id)}
-                className="mt-2 text-sm text-red-700 underline dark:text-red-300"
+                className="mt-2 text-sm text-status-error-text underline"
               >
                 Revoke
               </button>

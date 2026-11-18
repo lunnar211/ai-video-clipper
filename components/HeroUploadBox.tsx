@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import RecTimecode from "@/components/RecTimecode";
 import { setPendingUpload, setPendingCcUrl, setPendingYtUrl } from "@/lib/upload-pending";
 import { isYoutubeLink } from "@/lib/imports/youtube-link";
 
@@ -61,11 +62,8 @@ export default function HeroUploadBox({ id = "hero-upload" }: { id?: string }) {
     <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
       {/* Panel header: this is the tool itself, not a placeholder
           box — a named panel with its state up front. */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-border bg-muted/60 px-5 py-3">
-        <span
-          aria-hidden="true"
-          className="inline-block h-2.5 w-2.5 rounded-full bg-accent"
-        />
+      <div className="flex flex-wrap items-center gap-2 border-b border-border bg-muted/60 px-6 py-3">
+        <RecTimecode />
         <span className="text-sm font-semibold text-foreground">
           Clipper — free in your browser
         </span>
@@ -73,12 +71,30 @@ export default function HeroUploadBox({ id = "hero-upload" }: { id?: string }) {
           No account needed
         </span>
       </div>
-      <div className="p-5">
-      <div role="tablist" aria-label="Add a video" className="flex gap-2">
+      <div className="p-6">
+      {/* Tabs with full semantics (Phase 24): each tab controls its
+          panel, arrow keys move between tabs, and the active panel
+          carries role="tabpanel". */}
+      <div
+        role="tablist"
+        aria-label="Add a video"
+        className="flex gap-2"
+        onKeyDown={(e) => {
+          if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+          e.preventDefault();
+          setMode((m) => (m === "upload" ? "paste" : "upload"));
+          const next =
+            mode === "upload" ? `${id}-tab-paste` : `${id}-tab-upload`;
+          document.getElementById(next)?.focus();
+        }}
+      >
         <button
           type="button"
           role="tab"
+          id={`${id}-tab-upload`}
           aria-selected={mode === "upload"}
+          aria-controls={`${id}-panel-upload`}
+          tabIndex={mode === "upload" ? 0 : -1}
           className={tabClass(mode === "upload")}
           onClick={() => setMode("upload")}
         >
@@ -87,7 +103,10 @@ export default function HeroUploadBox({ id = "hero-upload" }: { id?: string }) {
         <button
           type="button"
           role="tab"
+          id={`${id}-tab-paste`}
           aria-selected={mode === "paste"}
+          aria-controls={`${id}-panel-paste`}
+          tabIndex={mode === "paste" ? 0 : -1}
           className={tabClass(mode === "paste")}
           onClick={() => setMode("paste")}
         >
@@ -96,6 +115,7 @@ export default function HeroUploadBox({ id = "hero-upload" }: { id?: string }) {
       </div>
 
       {mode === "upload" ? (
+        <div role="tabpanel" id={`${id}-panel-upload`} aria-labelledby={`${id}-tab-upload`}>
         <label
           htmlFor={id}
           className={`mt-3 block cursor-pointer rounded-lg border border-border bg-background px-4 py-6 text-center transition-colors duration-200 ${
@@ -130,7 +150,9 @@ export default function HeroUploadBox({ id = "hero-upload" }: { id?: string }) {
             onChange={(e) => handOff(e.target.files?.[0])}
           />
         </label>
+        </div>
       ) : (
+        <div role="tabpanel" id={`${id}-panel-paste`} aria-labelledby={`${id}-tab-paste`}>
         <div className="mt-3 space-y-3">
           <label
             htmlFor={`${id}-link`}
@@ -179,6 +201,7 @@ export default function HeroUploadBox({ id = "hero-upload" }: { id?: string }) {
             </a>
             .
           </p>
+        </div>
         </div>
       )}
       {/* Format chips: what comes out, stated on the panel so the

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import GenerateTool from "@/components/GenerateTool";
+import AiStatusPill from "@/components/AiStatusPill";
 
 /**
  * AI Generate Short (ClipForge Phase 17).
@@ -32,6 +33,7 @@ export default function Generate() {
           uploading or linking any video.
         </p>
       </section>
+      <AiStatusPill />
       <p className="rounded-lg border border-border bg-card p-4 text-sm text-muted-foreground">
         Have a video of your own?{" "}
         <a href="/create" className="font-medium text-primary underline">

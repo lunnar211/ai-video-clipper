@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import HeroUploadBox from "@/components/HeroUploadBox";
+import CropDiagram from "@/components/CropDiagram";
 import FeatureIcon from "@/components/FeatureIcon";
 import PlanCards from "@/components/PlanCards";
 import { getPlans } from "@/lib/billing/plans";
@@ -14,14 +15,16 @@ import {
 } from "@/lib/marketing";
 
 /**
- * Marketing homepage (ClipForge Phase 7, revised Phase 10).
+ * Marketing homepage (ClipForge Phase 7, revised Phase 10, Phase 24).
  *
- * Structure: hero → value strip → see-it-work (the real tool) →
- * feature grid → 3 steps → plans comparison → FAQ. The Phase 7
- * illustrated demo section was deleted in Phase 10: no drawings, no
- * fake clips, no placeholder videos anywhere on the site. The "See it
- * work" section below reuses the real hero upload box — it opens the
- * actual clipper, it does not simulate output.
+ * Structure: hero (the real tool) → value strip → see-it-work (a
+ * labelled diagram of the cut — NOT a second upload box) → feature
+ * grid → 3 steps → plans comparison → FAQ. Phase 24 rebuilt the
+ * layout language around the cutting desk: a timeline ruler, cut
+ * marks between sections, monospace timecode, and one real upload
+ * box only. The Phase 7 illustrated demo section was deleted in
+ * Phase 10: no drawings pretending to be clips, no fake output.
+ * The diagram below is labelled as a diagram in plain words.
  *
  * Honesty rules enforced here:
  * - no prices: plan prices are unset ("coming soon"), limits come from
@@ -29,7 +32,23 @@ import {
  * - no competitor numbers: the comparison is across this site's own
  *   plans, because no competitor figure was firsthand-verified
  * - gated states are stated (publishing off until app approval)
+ * - AI status: transcription, highlights, script and translation are
+ *   connected (Groq, verified live 2026-11-18); voiceover, music
+ *   detection and diarization are not.
  */
+
+/** A "cut" mark between sections: a dashed rule with a timecode. */
+function CutMark({ timecode }: { timecode: string }) {
+  return (
+    <div aria-hidden="true" className="flex items-center gap-3">
+      <span className="h-px flex-1 border-t border-dashed border-border" />
+      <span className="font-mono text-xs font-semibold tracking-widest text-muted-foreground">
+        CUT {timecode}
+      </span>
+      <span className="h-px flex-1 border-t border-dashed border-border" />
+    </div>
+  );
+}
 
 export const metadata: Metadata = {
   title: "AI Video Clipper — turn your videos into vertical clips",
@@ -64,9 +83,21 @@ export default function Home() {
 
       {/* Hero: copy left, the real tool panel right (desktop). The
           panel is the same upload box — on a phone it stacks below
-          the copy, in the same order as before. */}
+          the copy, in the same order as before. A timeline ruler
+          sits above the hero: the page is a cutting desk, not a
+          dashboard. There is exactly ONE upload box on this page. */}
       <section aria-labelledby="hero-title" className="lg:grid lg:grid-cols-[1fr_1.05fr] lg:items-start lg:gap-10">
         <div className="space-y-4">
+          <div aria-hidden="true" className="border-b-2 border-primary pb-2">
+            <div className="flex justify-between font-mono text-xs font-semibold text-muted-foreground">
+              <span>00:00</span><span>00:15</span><span>00:30</span><span>00:45</span><span>01:00</span>
+            </div>
+            <div className="mt-1 flex justify-between">
+              {Array.from({ length: 25 }).map((_, i) => (
+                <span key={i} className={`w-px bg-border ${i % 5 === 0 ? "h-3 bg-primary" : "h-2"}`} />
+              ))}
+            </div>
+          </div>
           <p className="text-sm font-semibold tracking-wide text-primary uppercase">
             {HERO.eyebrow}
           </p>
@@ -76,6 +107,10 @@ export default function Home() {
           <p className="text-lg text-muted-foreground">{HERO.sub}</p>
           <p className="text-sm font-medium text-foreground">
             {PLATFORM_STRIP}
+          </p>
+          <p className="font-mono text-xs font-semibold tracking-widest text-muted-foreground">
+            AI CONNECTED: TRANSCRIPTION · HIGHLIGHTS · SCRIPT · TRANSLATION
+            — VOICEOVER / MUSIC / DIARIZATION NOT YET
           </p>
           <p className="text-sm text-muted-foreground">
             {HERO.reassurance}
@@ -89,6 +124,8 @@ export default function Home() {
         </div>
       </section>
 
+      <CutMark timecode="00:12:04" />
+
       {/* Value strip */}
       <section
         aria-labelledby="value-title"
@@ -100,33 +137,26 @@ export default function Home() {
         <p className="mt-1 text-on-primary/90">{VALUE_STRIP.body}</p>
       </section>
 
-      {/* See it work: the real tool, not a preview (Phase 10).
-          The box is the same upload entry as the hero, so it sits
-          in a distinct dark "live tool" frame — the two entries
-          must never look like a copy-paste of each other. */}
+      <CutMark timecode="00:12:47" />
+
+      {/* See it work: a labelled diagram of the cut (Phase 24). The
+          second HeroUploadBox that used to sit here is gone — the
+          same box twice read as a copy-paste error. There are no real
+          owner-rendered demo frames yet, so this section shows the
+          crop as a diagram and says so, instead of staging output. */}
       <section aria-labelledby="see-it-work-title" className="space-y-4">
         <h2 id="see-it-work-title" className="text-2xl font-bold tracking-tight text-foreground">
-          See it work
+          See how the cut works
         </h2>
         <p className="text-muted-foreground">
-          No preview video, no staged result. The box below is the real
-          tool: choose a video you own and it opens in the clipper,
-          where transcription, moments, captions, and rendering happen
-          for real, on your own recording.
+          Your whole video stays on the timeline. The 9:16 window is
+          centred on the speaker, the playhead marks the moment, and
+          the clip is cut there — with captions burned in.
         </p>
-        <div className="rounded-xl border border-border bg-primary p-1.5 shadow-sm sm:p-2">
-          <p className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-on-primary">
-            <span
-              aria-hidden="true"
-              className="inline-block h-2.5 w-2.5 rounded-full bg-accent"
-            />
-            Live tool — the real clipper, not a preview
-          </p>
-          <div className="rounded-lg bg-background">
-            <HeroUploadBox id="see-it-work-upload" />
-          </div>
-        </div>
+        <CropDiagram />
       </section>
+
+      <CutMark timecode="00:47:00" />
 
       {/* Feature grid: each feature gets its own drawn icon so the
           grid stops reading as ten identical text cards. The first
@@ -208,6 +238,8 @@ export default function Home() {
         </p>
       </section>
 
+      <CutMark timecode="01:03:31" />
+
       {/* Plans comparison (this site's own plans — no competitor numbers).
           Cards, not a six-column table: the table squeezed into a
           phone viewport and read as a placeholder grid. */}
@@ -224,6 +256,8 @@ export default function Home() {
           .
         </p>
       </section>
+
+      <CutMark timecode="01:31:00" />
 
       {/* FAQ */}
       <section aria-labelledby="faq-title" className="space-y-4">

@@ -73,7 +73,7 @@ export default function AdminBillingDunning() {
         Run dunning step
       </button>
       {result && <p className="mt-2 text-sm">{result}</p>}
-      {message && <p className="mt-4 text-sm text-red-700 dark:text-red-300">{message}</p>}
+      {message && <p className="mt-4 text-sm text-status-error-text">{message}</p>}
       <ul className="mt-4 space-y-3 text-sm">
         {subs.map((sub) => (
           <li key={sub.id} className="border border-border p-3">

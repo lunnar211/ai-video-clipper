@@ -138,7 +138,7 @@ function BillingInner() {
           Load
         </button>
       </div>
-      {message && <p className="mt-4 text-sm text-red-700 dark:text-red-300">{message}</p>}
+      {message && <p className="mt-4 text-sm text-status-error-text">{message}</p>}
       {limits && (
         <div className="mt-6 text-sm">
           <p>

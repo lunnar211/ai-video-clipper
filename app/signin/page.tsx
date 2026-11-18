@@ -31,7 +31,7 @@ export default function SignInPage() {
     return (
       <div data-testid="signin-page">
         <h1 className="text-3xl font-bold tracking-tight text-foreground">Sign in</h1>
-        <p className="mt-4 rounded border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200">
+        <p className="mt-4 rounded border border-status-warning-border bg-status-warning-bg p-4 text-sm text-status-warning-text">
           Sign-in is not configured yet.
         </p>
       </div>
@@ -106,7 +106,7 @@ export default function SignInPage() {
           />
         </label>
         {error ? (
-          <p role="alert" className="rounded border border-red-300 bg-red-50 p-3 text-sm text-red-900 dark:border-red-800 dark:bg-red-950 dark:text-red-200">
+          <p role="alert" className="rounded border border-status-error-border bg-status-error-bg p-3 text-sm text-status-error-text">
             {error}
           </p>
         ) : null}

@@ -72,7 +72,7 @@ export default function AdminGdpr() {
         strike records are deliberately retained — see docs/PHASE5.md.
       </p>
       {message && (
-        <p className="mt-4 rounded border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200">
+        <p className="mt-4 rounded border border-status-warning-border bg-status-warning-bg p-4 text-sm text-status-warning-text">
           {message}
         </p>
       )}
@@ -105,7 +105,7 @@ export default function AdminGdpr() {
           <button
             type="button"
             onClick={runDelete}
-            className="inline-flex min-h-[44px] items-center rounded bg-red-700 px-3 py-1 text-sm text-white"
+            className="inline-flex min-h-[44px] items-center rounded bg-status-error-strong px-3 py-1 text-sm text-white"
           >
             Delete user data
           </button>

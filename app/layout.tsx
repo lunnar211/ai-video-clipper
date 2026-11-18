@@ -15,15 +15,47 @@ const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
 });
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  "https://ai-video-clipper-dipeshkarki8292-3476s-projects.vercel.app";
+
+export const viewport = {
+  themeColor: "#171717",
+};
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "AI Video Clipper — turn your videos into vertical clips",
   description:
     "Cut 9:16 short-form clips from videos you own, with AI transcripts, highlight moments, burned-in captions, titles and hashtags. Your video stays in your browser.",
+  alternates: { canonical: "/" },
+  manifest: "/manifest.json",
+  icons: {
+    icon: "/favicon.svg",
+    apple: "/apple-touch-icon.png",
+  },
   openGraph: {
     title: "AI Video Clipper — turn your videos into vertical clips",
     description:
       "Cut 9:16 short-form clips from videos you own, with AI transcripts, highlight moments, burned-in captions, titles and hashtags.",
     type: "website",
+    url: SITE_URL,
+    siteName: "AI Video Clipper",
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "AI Video Clipper — a 16:9 source frame with a 9:16 crop window and a timeline of clips",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AI Video Clipper — turn your videos into vertical clips",
+    description:
+      "Cut 9:16 short-form clips from videos you own, with AI transcripts, highlight moments, burned-in captions, titles and hashtags.",
+    images: ["/og.png"],
   },
 };
 

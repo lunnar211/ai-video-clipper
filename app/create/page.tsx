@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ClipperTool from "@/components/ClipperTool";
+import AiStatusPill from "@/components/AiStatusPill";
 import OnboardingChecklist from "@/components/OnboardingChecklist";
 
 /**
@@ -29,10 +30,11 @@ export default function Create() {
           Upload a video you own. AI transcribes it and picks the best
           15–60 second moments, then you render them as 9:16 clips with
           burned-in captions, titles and hashtags — ready for TikTok,
-          Reels and Shorts. No AI key? Cut clips by hand; the tool never
-          becomes a dead page.
+          Reels and Shorts. If AI is ever down, cut clips by hand; the
+          tool never becomes a dead page.
         </p>
       </section>
+      <AiStatusPill />
       <OnboardingChecklist />
       <p className="rounded-lg border border-border bg-card p-4 text-sm text-muted-foreground">
         Want a short made from scratch?{" "}
@@ -56,8 +58,13 @@ export default function Create() {
             minute), so a 10-minute video fits.
           </li>
           <li>
-            Without AI keys, transcription, highlights and voiceover say
-            “AI is not connected yet” and manual clipping still works.
+            Voiceover, music detection and diarization are not connected
+            yet — they say so honestly when tried, and the tool works
+            without them.
+          </li>
+          <li>
+            Without AI, transcription and highlights say so honestly and
+            manual clipping still works.
           </li>
         </ul>
       </section>

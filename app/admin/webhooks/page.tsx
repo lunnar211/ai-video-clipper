@@ -115,12 +115,12 @@ export default function AdminWebhooks() {
         docs/PHASE5.md. Endpoints must use HTTPS.
       </p>
       {message && (
-        <p className="mt-4 rounded border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200">
+        <p className="mt-4 rounded border border-status-warning-border bg-status-warning-bg p-4 text-sm text-status-warning-text">
           {message}
         </p>
       )}
       {secret && (
-        <p className="mt-4 rounded border border-red-300 bg-red-50 p-4 font-mono text-sm break-all dark:border-red-800 dark:bg-red-950">
+        <p className="mt-4 rounded border border-status-error-border bg-status-error-bg p-4 font-mono text-sm break-all">
           Signing secret (copy now): {secret}
         </p>
       )}

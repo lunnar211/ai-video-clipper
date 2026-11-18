@@ -93,7 +93,7 @@ export default function AdminUserDetail({
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-foreground">User</h1>
         {message ? (
-          <p className="mt-4 rounded border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200">
+          <p className="mt-4 rounded border border-status-warning-border bg-status-warning-bg p-4 text-sm text-status-warning-text">
             {message}
           </p>
         ) : (
@@ -112,7 +112,7 @@ export default function AdminUserDetail({
         {data.clipCount} · Credit balance: {data.creditBalanceClips} clips
       </p>
       {message && (
-        <p className="mt-4 rounded border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200">
+        <p className="mt-4 rounded border border-status-warning-border bg-status-warning-bg p-4 text-sm text-status-warning-text">
           {message}
         </p>
       )}
@@ -217,7 +217,7 @@ export default function AdminUserDetail({
           type="button"
           disabled={busy}
           onClick={() => act("/suspend", { reason: "Suspended from admin console" })}
-          className="inline-flex min-h-[44px] items-center rounded bg-red-600 px-3 py-1 text-sm text-white disabled:opacity-50"
+          className="inline-flex min-h-[44px] items-center rounded bg-status-error-strong px-3 py-1 text-sm text-white disabled:opacity-50"
         >
           Suspend
         </button>
@@ -225,7 +225,7 @@ export default function AdminUserDetail({
           type="button"
           disabled={busy}
           onClick={() => act("/restore", {})}
-          className="inline-flex min-h-[44px] items-center rounded bg-green-600 px-3 py-1 text-sm text-black disabled:opacity-50"
+          className="inline-flex min-h-[44px] items-center rounded bg-status-success-strong px-3 py-1 text-sm text-white disabled:opacity-50"
         >
           Restore
         </button>
@@ -265,7 +265,7 @@ export default function AdminUserDetail({
               else router.push("/admin");
               setBusy(false);
             }}
-            className="inline-flex min-h-[44px] items-center rounded bg-amber-600 px-3 py-1 text-sm text-black disabled:opacity-50"
+            className="inline-flex min-h-[44px] items-center rounded bg-status-warning-strong px-3 py-1 text-sm text-black disabled:opacity-50"
           >
             View as
           </button>

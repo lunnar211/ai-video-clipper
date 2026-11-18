@@ -37,6 +37,24 @@
   --color-destructive: var(--color-destructive);
   --color-on-destructive: var(--color-on-destructive);
   --color-ring: var(--color-ring);
+  /* Status tokens (Phase 24): raw amber/red/green/sky scales are
+     banned in themed UI — status meaning goes through these tokens,
+     which keep the same hues light and dark. */
+  --color-status-warning-bg: var(--color-status-warning-bg);
+  --color-status-warning-border: var(--color-status-warning-border);
+  --color-status-warning-text: var(--color-status-warning-text);
+  --color-status-warning-strong: var(--color-status-warning-strong);
+  --color-status-error-bg: var(--color-status-error-bg);
+  --color-status-error-border: var(--color-status-error-border);
+  --color-status-error-text: var(--color-status-error-text);
+  --color-status-error-strong: var(--color-status-error-strong);
+  --color-status-success-bg: var(--color-status-success-bg);
+  --color-status-success-border: var(--color-status-success-border);
+  --color-status-success-text: var(--color-status-success-text);
+  --color-status-success-strong: var(--color-status-success-strong);
+  --color-status-info-bg: var(--color-status-info-bg);
+  --color-status-info-border: var(--color-status-info-border);
+  --color-status-info-text: var(--color-status-info-text);
   --font-sans: var(--font-jakarta), ui-sans-system, system-ui, sans-serif;
 }
 
@@ -57,6 +75,21 @@
   --color-destructive: #b91c1c;
   --color-on-destructive: #ffffff;
   --color-ring: #171717;
+  --color-status-warning-bg: #fffbeb;
+  --color-status-warning-border: #fcd34d;
+  --color-status-warning-text: #78350f;
+  --color-status-warning-strong: #d97706;
+  --color-status-error-bg: #fef2f2;
+  --color-status-error-border: #fca5a5;
+  --color-status-error-text: #991b1b;
+  --color-status-error-strong: #b91c1c;
+  --color-status-success-bg: #f0fdf4;
+  --color-status-success-border: #86efac;
+  --color-status-success-text: #14532d;
+  --color-status-success-strong: #15803d;
+  --color-status-info-bg: #f0f9ff;
+  --color-status-info-border: #7dd3fc;
+  --color-status-info-text: #0c4a6e;
 }
 
 .dark {
@@ -76,6 +109,21 @@
   --color-destructive: #f87171;
   --color-on-destructive: #000000;
   --color-ring: #fafafa;
+  --color-status-warning-bg: #451a03;
+  --color-status-warning-border: #92400e;
+  --color-status-warning-text: #fde68a;
+  --color-status-warning-strong: #f59e0b;
+  --color-status-error-bg: #450a0a;
+  --color-status-error-border: #7f1d1d;
+  --color-status-error-text: #fecaca;
+  --color-status-error-strong: #ef4444;
+  --color-status-success-bg: #052e16;
+  --color-status-success-border: #166534;
+  --color-status-success-text: #bbf7d0;
+  --color-status-success-strong: #22c55e;
+  --color-status-info-bg: #082f49;
+  --color-status-info-border: #075985;
+  --color-status-info-text: #bae6fd;
 }
 
 body {

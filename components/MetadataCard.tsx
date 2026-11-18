@@ -120,7 +120,7 @@ export default function MetadataCard({
         <p className="mt-1 text-muted-foreground">
           Titles with hook scores, platform descriptions, tags, a pinned
           comment and a virality score — generated from this clip&apos;s
-          transcript. Without an AI key you get a labelled template
+          transcript. If AI is unavailable you get a labelled template
           instead of fake AI output.
         </p>
         <button
@@ -131,7 +131,7 @@ export default function MetadataCard({
         >
           {loading ? "Generating…" : "Generate viral metadata"}
         </button>
-        {error && <p className="mt-2 text-red-700 dark:text-red-300">{error}</p>}
+        {error && <p className="mt-2 text-status-error-text">{error}</p>}
       </div>
     );
   }
@@ -151,8 +151,8 @@ export default function MetadataCard({
         </button>
       </div>
       {source === "template" ? (
-        <p className="mt-2 rounded bg-amber-100 px-2 py-1 text-xs text-amber-900 dark:bg-amber-950 dark:text-amber-200">
-          Template fallback — no AI key is configured, or the AI output
+        <p className="mt-2 rounded bg-status-warning-bg px-2 py-1 text-xs text-status-warning-text">
+          Template fallback — AI was unavailable, or the AI output
           failed validation. Scores shown are neutral estimates, not AI
           scores and not a promise of views.
         </p>
@@ -162,7 +162,7 @@ export default function MetadataCard({
           estimates, not a promise of views.
         </p>
       )}
-      {error && <p className="mt-2 text-red-700 dark:text-red-300">{error}</p>}
+      {error && <p className="mt-2 text-status-error-text">{error}</p>}
       <div role="tablist" aria-label="Metadata sections" className="mt-3 flex flex-wrap gap-1">
         {TABS.map((t) => (
           <button

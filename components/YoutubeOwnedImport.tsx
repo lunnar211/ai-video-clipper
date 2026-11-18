@@ -192,13 +192,13 @@ export default function YoutubeOwnedImport({
       )}
 
       {phase === "verified" && (
-        <p className="text-sm text-emerald-800 dark:text-emerald-300">
+        <p className="text-sm text-status-success-text dark:text-status-success-text">
           Ownership verified — details below.
         </p>
       )}
 
       {phase === "error" && failure && (
-        <div className="rounded-lg border border-red-300 bg-red-50 p-4 text-sm text-red-800 dark:border-red-800 dark:bg-red-950 dark:text-red-200">
+        <div className="rounded-lg border border-status-error-border bg-status-error-bg p-4 text-sm text-status-error-text">
           <p>{failure.message}</p>
           {failure.kind === "signin" && (
             <p className="mt-2">

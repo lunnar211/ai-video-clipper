@@ -80,7 +80,7 @@ export default function AdminStrikes() {
         strikes flag an account for review, 3 auto-pause its
         publishing. Overturning recomputes the pause.
       </p>
-      {error && <p className="text-red-700 dark:text-red-300">{error}</p>}
+      {error && <p className="text-status-error-text">{error}</p>}
       {strikes === null && !error && <p>Loading…</p>}
       {strikes !== null && strikes.length === 0 && <p>No strikes filed yet.</p>}
       <ul className="space-y-3">

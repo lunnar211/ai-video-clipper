@@ -323,7 +323,7 @@ export default function ClipEditor(props: {
               onPointerDown={(e) => onTrackPointer(e, "end")}
             />
             <div
-              className="absolute top-0 h-8 w-0.5 bg-red-500"
+              className="absolute top-0 h-8 w-0.5 bg-accent"
               style={{ left: `${(currentTime / duration) * 100}%` }}
             />
           </div>

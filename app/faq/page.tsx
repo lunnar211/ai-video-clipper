@@ -8,8 +8,8 @@ const faqs = [
     a: "Your video file never leaves your browser. Transcription sends only the extracted audio track to Groq Whisper. Highlight picking sends only transcript text to a text model. Captions, cropping and rendering all happen on your device. If you use the voiceover option, only the clip title text is sent to ElevenLabs.",
   },
   {
-    q: "What happens if no AI key is configured?",
-    a: "Transcription, highlights and voiceover answer honestly with “AI is not connected yet” (HTTP 503). Manual clipping, cropping, captions you type yourself, rendering and SRT downloads all still work — the tool is never a dead page.",
+    q: "What happens if AI is not connected?",
+    a: "Transcription, highlights, script writing and translation are connected on the server today (Groq) and work. Voiceover, music detection and diarization are not connected yet — they answer honestly that they are not connected (HTTP 503). Manual clipping, cropping, captions you type yourself, rendering and SRT downloads all still work — the tool is never a dead page.",
   },
   {
     q: "What are the size and length limits?",

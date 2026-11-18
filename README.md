@@ -24,6 +24,12 @@ npm run dev
 
 ## Environment variables (all optional — the tool works manually without them)
 
+Live status, verified 2026-11-18: Groq **is** connected on the server,
+so transcription, highlights, script writing and translation work.
+Voiceover (ElevenLabs), music detection (AudD) and diarization have no
+key and honestly answer 503 — see the AI-status pill on /create and
+/generate, backed by `GET /api/ai/status`.
+
 | Variable | Used for |
 |---|---|
 | `GROQ_API_KEY` | Whisper transcription + highlight text (primary) |

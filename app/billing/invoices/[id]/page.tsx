@@ -57,7 +57,7 @@ function InvoiceInner() {
   if (!id || !userId) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-6">
-        <p className="text-sm text-red-700 dark:text-red-300">
+        <p className="text-sm text-status-error-text">
           An invoice id and userId are required.
         </p>
       </div>
@@ -66,7 +66,7 @@ function InvoiceInner() {
   if (message) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-6">
-        <p className="text-sm text-red-700 dark:text-red-300">{message}</p>
+        <p className="text-sm text-status-error-text">{message}</p>
       </div>
     );
   }

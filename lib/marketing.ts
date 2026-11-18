@@ -47,7 +47,7 @@ export const VALUE_STRIP = {
 export const FEATURES: MarketingFeature[] = [
   {
     title: "AI finds the moments",
-    body: "Transcription plus highlight picking surfaces the strongest 15–60 second moments, scored by hook, pacing, and engagement. No AI key? Cut moments by hand instead.",
+    body: "Transcription plus highlight picking surfaces the strongest 15–60 second moments, chosen for hook, pacing, and engagement — each moment comes with a title and hashtags. No AI connected? Cut moments by hand instead.",
   },
   {
     title: "Word-level captions",
@@ -99,8 +99,8 @@ export const STEPS: MarketingStep[] = [
   },
   {
     title: "AI finds the moments",
-    body: "Transcript, highlights, and a viral score for each moment — then you keep, trim, or re-pick any of them.",
-    proof: "Without AI keys, you pick moments by hand and nothing breaks.",
+    body: "Transcript, highlights, and a title and hashtags for each moment — then you keep, trim, or re-pick any of them.",
+    proof: "Highlights are picked for hook, pacing, and engagement; no per-moment score is shown. If AI is ever down, you pick moments by hand and nothing breaks.",
   },
   {
     title: "Render, share, and schedule",
@@ -122,8 +122,8 @@ export const HOME_FAQS: MarketingFaq[] = [
     a: "Your video file never leaves your browser. Transcription sends only the extracted audio track, highlight picking sends only transcript text, and captions, cropping, and rendering all happen on your device.",
   },
   {
-    q: "What if no AI key is configured?",
-    a: "Transcription, highlights, and voiceover answer honestly that AI is not connected yet. Manual clipping, captions you type yourself, rendering, and SRT downloads all still work.",
+    q: "What if AI is not connected?",
+    a: "Transcription, highlights, script writing and translation are connected on the server today and work. Voiceover, music detection and diarization are not connected yet — they answer honestly that they are not connected, and manual clipping, captions you type yourself, rendering, and SRT downloads all still work.",
   },
   {
     q: "What are the size and length limits?",

@@ -64,7 +64,7 @@ export default function AdminBilling() {
         Prices live in the merchant-of-record dashboard — this console
         never invents a price and never shows payment details.
       </p>
-      {message && <p className="mt-4 text-sm text-red-700 dark:text-red-300">{message}</p>}
+      {message && <p className="mt-4 text-sm text-status-error-text">{message}</p>}
       {overview && (
         <dl className="mt-4 grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
           <div>

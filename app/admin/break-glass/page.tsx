@@ -72,7 +72,7 @@ export default function AdminBreakGlass() {
         reason, 15 minutes, single use, fully audited.
       </p>
       {message && (
-        <p className="mt-4 rounded border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200">
+        <p className="mt-4 rounded border border-status-warning-border bg-status-warning-bg p-4 text-sm text-status-warning-text">
           {message}
         </p>
       )}
@@ -118,7 +118,7 @@ export default function AdminBreakGlass() {
             type="button"
             disabled={busy || !fetchId.trim()}
             onClick={fetchItem}
-            className="inline-flex min-h-[44px] items-center rounded bg-amber-600 px-3 py-1 text-sm text-black disabled:opacity-50"
+            className="inline-flex min-h-[44px] items-center rounded bg-status-warning-strong px-3 py-1 text-sm text-black disabled:opacity-50"
           >
             Fetch item (consumes grant)
           </button>

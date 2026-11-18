@@ -56,7 +56,7 @@ export default function YoutubeJourneySteps({
 
   return (
     <div className="rounded-lg border border-border bg-background p-4">
-      <p className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200">
+      <p className="rounded-lg border border-status-warning-border bg-status-warning-bg p-3 text-sm text-status-warning-text">
         Connecting a YouTube channel isn&apos;t available yet — the
         owner hasn&apos;t set up the YouTube app — so verification
         can&apos;t succeed right now. Verification needs a signed-in

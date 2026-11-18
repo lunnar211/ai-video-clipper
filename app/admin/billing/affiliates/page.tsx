@@ -53,7 +53,7 @@ export default function AdminBillingAffiliates() {
         manual — no payout rail is wired, and nothing here promises a
         payout date or method.
       </p>
-      {message && <p className="mt-4 text-sm text-red-700 dark:text-red-300">{message}</p>}
+      {message && <p className="mt-4 text-sm text-status-error-text">{message}</p>}
       <h2 className="mt-6 text-lg font-semibold">Referrals</h2>
       <ul className="mt-2 space-y-2 text-sm">
         {referrals.map((r) => (

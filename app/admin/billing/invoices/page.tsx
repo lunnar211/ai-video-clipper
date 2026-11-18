@@ -38,7 +38,7 @@ export default function AdminBillingInvoices() {
   return (
     <div>
       <h1 className="text-2xl font-bold">Invoices</h1>
-      {message && <p className="mt-4 text-sm text-red-700 dark:text-red-300">{message}</p>}
+      {message && <p className="mt-4 text-sm text-status-error-text">{message}</p>}
       <ul className="mt-4 space-y-3 text-sm">
         {invoices.map((inv) => (
           <li key={inv.id} className="border border-border p-3">
