@@ -12,7 +12,7 @@ const base =
  * deployed since 8 Nov 2026. Update LAST_MODIFIED on each deploy
  * that changes public pages.
  */
-const LAST_MODIFIED = new Date("2026-11-18");
+const LAST_MODIFIED = new Date("2026-12-10");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = ["", "/create", "/generate", "/how-it-works", "/faq", "/pricing", "/privacy", "/terms", "/contact", "/copyright", "/cookies", "/acceptable-use", "/report"];
