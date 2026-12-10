@@ -18,7 +18,13 @@ yarn-debug.log*
 yarn-error.log*
 
 # local env files
+.env
 .env*.local
+
+# android signing / firebase (never commit)
+google-services.json
+*.jks
+*.keystore
 
 # vercel
 .vercel
