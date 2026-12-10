@@ -79,11 +79,27 @@ OAuth app, unchanged.
 - `npm run build` to a file, exit 0 — `/api/ai/status` is in the
   route table as a dynamic route; `npm run lint` exit 0 (0 errors,
   1 pre-existing warning in an untouched file).
-- Live curl checks after deploy: favicon/og/manifest 200,
-  `/api/ai/status` JSON (Groq connected), CropDiagram markers +
-  single upload box on `/`, 90s option present in /create HTML,
-  sitemap lastModified 2026-12-10, branded 404 still served on a
-  bad path.
+- Commit 23bc6a8 pushed to `origin/main` 10 Dec 2026.
+
+## Deploy BLOCKED (10 Dec 2026) — not live yet
+
+- `deploy_clipper.py` uploaded all 428 files, then
+  `create_deployment` failed: HTTP 403, team
+  `dipeshkarki8292-3476s-projects` (`team_w8PMizCdAwFigWNKDOGi3dip`),
+  remediation `authorize_team_access`. The same step failed on
+  2 Nov 2026 (HTTP 400 then) — this is why production is stale.
+- GitHub auto-deploy is NOT connected for this project: the
+  Phase 24 push (18 Nov) and this push both produced no new
+  deployment (re-checked live 3+ min after push: `/api/ai/status`
+  and favicon still 404, no Phase 24 markers).
+- `authorize_team_access` / `authorize_team_sso` return "no
+  reviewed permission binding" — the agent cannot generate the
+  approval link. ONLY the owner can approve: in Vercel, grant the
+  Muse integration access to team `dipeshkarki8292-3476s-projects`
+  (or re-authorize the Vercel connection with that team included),
+  then re-run `python3 ~/workspace/deploy_clipper.py`.
+- Until that tap, live stays on the old build and NONE of Phase 24
+  or Phase 25 is live. Do not claim otherwise.
 
 ## Deferred (not attempted)
 
